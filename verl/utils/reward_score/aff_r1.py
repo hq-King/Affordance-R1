@@ -88,7 +88,7 @@ def aff_r1_score_accuracy_reward(predict_str: str, ground_truth: str) -> float:
             points_in_box = batch_points_in_box(pred_points, pred_bboxes)  # (M,)
             
             # 计算reward矩阵
-            iou_reward = (iou_matrix > 0.65).astype(float)
+            iou_reward = (iou_matrix > 0.5).astype(float)
             bbox_l1_reward = (l1_matrix < 10).astype(float)
             point_reward = ((points_dist_matrix < 30) & points_in_box[:,np.newaxis]).astype(float)
             
