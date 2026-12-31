@@ -183,13 +183,9 @@ def process_image(image_path, query) -> np.ndarray:
     )
     
     print(output_text[0])
-    # pdb.set_trace()
     bboxes, points, think = extract_bbox_points_think(output_text[0], x_factor, y_factor)
-    # print(points, len(points))
-    
-    # print("Thinking process: ", think)
+
     print(bboxes)
-    # pdb.set_trace()
     
     with torch.inference_mode(), torch.autocast("cuda", dtype=torch.bfloat16):
         mask_all = np.zeros((image.height, image.width), dtype=bool)
@@ -207,10 +203,6 @@ def process_image(image_path, query) -> np.ndarray:
             mask_all = np.logical_or(mask_all, mask)
             prob = masks[0]  # 获取概率分布
             prob_all = np.maximum(prob_all, prob)  # 逐元素取最大值
-    print(mask)
-    # image = Image.open(image_path).convert("RGB")
-    # h, w = image.size
-    # pred_map = np.random.randint(0, 256, (w, h), dtype=np.uint8)
     return  mask_all, prob_all
 
 def main():
